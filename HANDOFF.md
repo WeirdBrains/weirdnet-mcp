@@ -3,6 +3,18 @@
 Running notes for whoever picks this repo up next, newest first. Rules for this file are in the
 collective [AGENTS.md](https://github.com/WeirdBrains/weirdnet-agents/blob/main/AGENTS.md).
 
+## 2026-11-29: release with the Rust weirdnet-release (helpers 0.5.0)
+
+**What changed:** Releases now go through the Rust `weirdnet-release` from weirdnet-project-helpers 0.5.0. The crate source is vendored in `scripts/weirdnet-release/` with `weirdnet-vendor` and run with `scripts/weirdnet-release/run`. The Python `scripts/weirdnet_release.py` is gone, and `release.toml` pins `helpers = "0.5.0"`. Docs, comments and any CI now name the new command.
+
+**Checks:** Before and after, run offline on the branch (no hooks, no crates.io): `validate` was identical (exit 0) and `--dry-run` was identical (exit 0) against the old Python script. `weirdnet-vendor --check` passes. `cargo metadata` shows the same workspace members, and Cargo.lock is untouched.
+
+**Not tested:** CI on GitHub (not pushed yet), a real release.
+
+**Left:** nothing for the release tool.
+
+**Next:** push when Michael approves.
+
 ## 2026-11-26: release 0.6.2
 
 **What changed:** `e41b28c` and `5589827` (CI green on Linux, macOS and Windows) released as
